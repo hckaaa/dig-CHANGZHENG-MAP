@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-longmarch-red: #b42318;
+  --color-deep-red: #7a1f1b;
+  --color-victory-gold: #d6a84b;
+  --color-rice-white: #f5f0e6;
+  --color-warm-beige: #e7dcc8;
+  --color-ink-black: #24211d;
+  --color-mountain-teal: #465a58;
+  --color-muted-text: #6b6258;
+
+  --font-heading: "STSong", "Songti SC", "Noto Serif SC", serif;
+  --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  --animate-slow-pulse: slow-pulse 3s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.8s ease-out both;
+  --animate-draw-line: draw-line 2.4s ease-in-out forwards;
+
+  @keyframes slow-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes draw-line {
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-rice-white);
+  color: var(--color-ink-black);
+}
+
+::selection {
+  background-color: var(--color-longmarch-red);
+  color: var(--color-rice-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-longmarch-red);
+  outline-offset: 2px;
+}
+
+.paper-texture {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(36, 33, 29, 0.03) 0, transparent 45%),
+    radial-gradient(circle at 80% 60%, rgba(36, 33, 29, 0.025) 0, transparent 50%);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

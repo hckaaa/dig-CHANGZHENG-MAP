@@ -1,0 +1,1 @@
+export { routeSegments } from './cities';
